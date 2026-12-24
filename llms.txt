@@ -1,0 +1,26 @@
+# AddressRecon
+
+> A free, read-only MCP server with facts about US places (and Canadian ones where covered) from public data: FEMA hazards and disasters, homeowners and flood insurance costs, rent, home values, property tax, climate, air quality, and military housing allowance (BAH) against rent around every base. Every answer lists its sources with dates. No account or key.
+
+- MCP endpoint (Streamable HTTP, no auth): https://mcp.addressrecon.com/mcp
+- Claude Code: `claude mcp add --transport http addressrecon https://mcp.addressrecon.com/mcp`
+
+## Tools
+
+- find_place: codes for states, provinces, counties, census divisions and cities of 50,000+
+- lookup_address: state, county, ZIP code and city for a US street address (via the Census geocoder; not stored)
+- place_profile: a city's FEMA hazard ratings, disasters, radon, air quality, Fair Market Rent, published crime rates
+- area_profile: typical values across a county, state or country
+- measure_distribution: percentiles of one measure across an area
+- rank_cities: US cities ranked on FEMA National Risk Index hazard or resilience
+- zip_costs: homeowners insurance, flood insurance and Fair Market Rent for a ZIP code
+- find_base, base_housing: a base's BAH for a pay grade against Fair Market Rent within 30 miles
+- housing_allowance: BAH for a duty-station ZIP code and pay grade
+- list_measures, dataset_info: available measures; dataset publishers, dates and licences
+
+## Docs
+
+- [Overview, setup and examples](https://addressrecon.com/)
+- [Privacy policy](https://addressrecon.com/privacy.html)
+
+Crime appears only as rates a city publishes; places are never ranked or graded on crime.

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AddressRecon for AI assistants: US place data over MCP</title>
+<meta name="description" content="Add AddressRecon to Claude or any MCP client to ask about US places from public data: FEMA hazards, flood and home insurance costs, rent, climate, and military housing allowance near every base.">
+<link rel="canonical" href="https://addressrecon.com/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AddressRecon for AI assistants">
+<meta property="og:description" content="US place data from public sources, for Claude and other MCP clients. Free, no account.">
+<meta property="og:url" content="https://addressrecon.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "AddressRecon MCP server",
+  "description": "Read-only Model Context Protocol server answering questions about US (and some Canadian) places from public data: FEMA, Census, EPA, NOAA, USGS, HUD, Treasury FIO and DoD.",
+  "url": "https://addressrecon.com/",
+  "documentation": "https://addressrecon.com/",
+  "termsOfService": "https://addressrecon.com/privacy.html",
+  "isAccessibleForFree": true,
+  "provider": {"@type": "Organization", "name": "PECARI LLC", "email": "contact@addressrecon.com"},
+  "potentialAction": {"@type": "ConsumeAction", "target": "https://mcp.addressrecon.com/mcp"}
+}
+</script>
+</head>
+<body>
+<header>
+  <img src="/mark.svg" width="28" height="28" alt="">
+  <a href="/">AddressRecon</a>
+</header>
+<main>
+  <p class="kicker">For Claude and other AI assistants</p>
+  <h1>Know the place <em>before you move.</em></h1>
+  <p class="lede">AddressRecon gives your AI assistant facts about US places from public data:
+    FEMA hazard ratings, disasters, flood and home insurance costs, rent, climate, air quality,
+    and what the military housing allowance covers around every base. Every answer names its
+    source and date. It's free, and there's no account.</p>
+
+  <div class="card">
+    <p class="kicker">Server address (MCP, Streamable HTTP)</p>
+    <div class="url"><code id="mcp-url">https://mcp.addressrecon.com/mcp</code>
+      <button type="button" id="copy" aria-describedby="mcp-url">Copy</button></div>
+  </div>
+
+  <h2>Add it</h2>
+  <h3>Claude (web, desktop and mobile)</h3>
+  <ol>
+    <li>Open <strong>Settings → Connectors</strong> and choose <strong>Add custom connector</strong>.</li>
+    <li>Name it AddressRecon and paste the server address above. Leave the OAuth fields empty.</li>
+    <li>In a chat, turn AddressRecon on from the tools menu, then ask a question below.</li>
+  </ol>
+  <h3>Claude Code</h3>
+  <pre><code>claude mcp add --transport http addressrecon https://mcp.addressrecon.com/mcp</code></pre>
+  <h3>Other clients</h3>
+  <p>Any MCP client that supports remote servers over Streamable HTTP can use the address
+    above. No key or sign-in is needed.</p>
+
+  <h2>Things to ask</h2>
+  <ul class="prompts">
+    <li>I'm an E-5 with dependents moving to Fort Cavazos. How far does my housing allowance go
+      for a two-bedroom in the ZIP codes around the base?</li>
+    <li>What natural hazards and past disasters should I know about for a house at
+      [a US street address]?</li>
+    <li>Compare homeowners and flood insurance costs in ZIP codes 33139 and 32801.</li>
+    <li>Which large Florida cities have the highest FEMA hazard risk, and which the lowest?</li>
+    <li>What are typical rent, home values and property tax in Bell County, Texas, compared
+      with the state?</li>
+  </ul>
+
+  <h2>What it can answer</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>What it gives</th></tr></thead>
+    <tbody>
+      <tr><td><code>find_place</code></td><td>Codes for states, provinces, counties, census divisions and cities of 50,000+</td></tr>
+      <tr><td><code>lookup_address</code></td><td>The state, county, ZIP code and city a US street address is in</td></tr>
+      <tr><td><code>place_profile</code></td><td>A city's FEMA hazard ratings, tornadoes, hurricanes, earthquakes, Superfund sites, disasters, radon zone, air quality, Fair Market Rent and published crime rates</td></tr>
+      <tr><td><code>area_profile</code></td><td>Typical values across a county, state or country: home values, rent, property tax, insurance, electricity, outages, hazards, distances to services, climate</td></tr>
+      <tr><td><code>measure_distribution</code></td><td>Percentiles of one measure across an area, and where a value falls</td></tr>
+      <tr><td><code>rank_cities</code></td><td>US cities of 50,000+ ranked on FEMA National Risk Index hazard or resilience</td></tr>
+      <tr><td><code>zip_costs</code></td><td>Homeowners insurance premiums and nonrenewals, flood insurance policies and claims, and Fair Market Rent for a ZIP code</td></tr>
+      <tr><td><code>find_base</code>, <code>base_housing</code></td><td>A base's Basic Allowance for Housing for a pay grade, against Fair Market Rent in every ZIP code area within 30 miles</td></tr>
+      <tr><td><code>housing_allowance</code></td><td>BAH for any duty-station ZIP code and pay grade</td></tr>
+      <tr><td><code>list_measures</code>, <code>dataset_info</code></td><td>The measures available, and each dataset's publisher, link, date and licence</td></tr>
+    </tbody>
+  </table>
+  <p>Every tool only reads. Areas cover the United States; Canadian provinces, census divisions
+    and large cities are covered where data exists.</p>
+
+  <h2>Where the data comes from</h2>
+  <p>Public data from FEMA (National Risk Index, OpenFEMA, NFIP), the Census Bureau, HUD
+    (Fair Market Rents), the Treasury's Federal Insurance Office, EPA, NOAA, USGS, CDC, the
+    Department of Defense (BAH rates, installations), the FBI's published city crime rates,
+    and, for Canada, Statistics Canada and other federal and provincial sources. Each answer
+    lists the datasets it used with their dates; <code>dataset_info</code> gives the licence
+    notes.</p>
+  <p>Crime appears only as the rates a city publishes. AddressRecon never ranks or grades
+    places on crime and never calls an area good or bad.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Answers describe areas (ZIP codes, counties, cities), not a single property.</li>
+    <li>Data is refreshed a few times a year; each answer shows the date of its data.</li>
+    <li>Each network address may make 60 requests a minute.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <p>No account, no cookies, no tracking. A street address given to <code>lookup_address</code>
+    is sent to the US Census Bureau geocoder to find its areas and is not stored or logged by
+    AddressRecon. Request logs (time, network address, tool name) are kept for 30 days.
+    <a href="/privacy.html">Read the privacy policy.</a></p>
+
+  <h2>Help</h2>
+  <p>If a tool gives a wrong or confusing answer, or the server is down, email
+    <a href="mailto:contact@addressrecon.com">contact@addressrecon.com</a>. Include the question
+    you asked and the time.</p>
+  <h3>Troubleshooting</h3>
+  <ul>
+    <li><strong>The connector won't add:</strong> check the address ends in <code>/mcp</code>
+      and leave the OAuth fields empty.</li>
+    <li><strong>"Too many requests":</strong> wait a minute; the limit is per network address.</li>
+    <li><strong>"No match" for an address:</strong> include the house number, street, city and
+      state. For a place name, ask about the city or county instead.</li>
+  </ul>
+</main>
+<footer>
+  <p>AddressRecon is made by PECARI LLC. The full address-report website is paused.
+    · <a href="/privacy.html">Privacy</a> · <a href="/llms.txt">llms.txt</a></p>
+</footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    await navigator.clipboard.writeText(document.getElementById("mcp-url").textContent);
+    e.target.textContent = "Copied";
+    setTimeout(() => { e.target.textContent = "Copy"; }, 2000);
+  });
+</script>
+</body>
+</html>

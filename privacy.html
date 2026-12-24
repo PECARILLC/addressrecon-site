@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · AddressRecon</title>
+<meta name="description" content="What the AddressRecon MCP server and website collect, why, and how long it is kept.">
+<link rel="canonical" href="https://addressrecon.com/privacy.html">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <img src="/mark.svg" width="28" height="28" alt="">
+  <a href="/">AddressRecon</a>
+</header>
+<main>
+  <p class="kicker">Effective 24 December 2026</p>
+  <h1>Privacy policy</h1>
+  <p class="lede">AddressRecon's MCP server answers questions about places from public data.
+    It needs no account and keeps as little as it can.</p>
+  <p>This policy covers the MCP server at <code>mcp.addressrecon.com</code> and this website,
+    run by PECARI LLC ("we"). The earlier AddressRecon report website is paused; accounts and
+    reports from it are kept securely and are not used.</p>
+
+  <h2>What we collect</h2>
+  <table>
+    <thead><tr><th>What</th><th>Why</th><th>Kept</th></tr></thead>
+    <tbody>
+      <tr><td>Each request's time, network (IP) address, user agent, path and response status,
+        in our hosting provider's request logs</td><td>Security, abuse prevention and fixing
+        faults</td><td>30 days</td></tr>
+      <tr><td>Each tool call's tool name, outcome (success or the kind of error) and duration.
+        Not the arguments you send</td><td>Knowing which tools work and are used</td>
+        <td>30 days</td></tr>
+      <tr><td>A count of requests per network address in the last minute, in memory</td>
+        <td>The rate limit of 60 requests a minute</td><td>About one minute; never written
+        down</td></tr>
+    </tbody>
+  </table>
+  <p>We don't collect names, emails, accounts, cookies or advertising identifiers, and we don't
+    receive your conversation with your AI assistant: only the tool calls it chooses to make.</p>
+
+  <h2>Street addresses</h2>
+  <p>If your assistant calls <code>lookup_address</code>, the address is sent to the US Census
+    Bureau geocoder (<a href="https://geocoding.geo.census.gov/geocoder/">geocoding.geo.census.gov</a>)
+    to find the state, county, ZIP code and city it lies in. We return only those areas. We
+    don't store or log the address; the Census Bureau's own
+    <a href="https://www.census.gov/about/policies/privacy.html">privacy policy</a> covers
+    what it receives. Other tools take only place names and codes.</p>
+
+  <h2>Sharing</h2>
+  <p>We don't sell or share what we collect, and we show no ads. It is processed by our service
+    providers on our behalf: Google Cloud hosts the MCP server and its logs in the United
+    States, and GitHub Pages hosts this website (GitHub keeps its own visitor logs). We
+    disclose information if the law requires it.</p>
+
+  <h2>Your choices</h2>
+  <p>You can stop using the server at any time by turning the connector off in your AI
+    assistant. To ask what we hold about your network address, or to have it deleted before
+    the 30 days are up, email <a href="mailto:contact@addressrecon.com">contact@addressrecon.com</a>.</p>
+
+  <h2>Children</h2>
+  <p>The service is not aimed at children under 13, and we don't knowingly collect their
+    information.</p>
+
+  <h2>Changes</h2>
+  <p>We'll update this page, and its effective date, before any change to what we collect.</p>
+
+  <h2>Contact</h2>
+  <p>PECARI LLC · <a href="mailto:contact@addressrecon.com">contact@addressrecon.com</a></p>
+</main>
+<footer>
+  <p><a href="/">AddressRecon for AI assistants</a> · <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>
